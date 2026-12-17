@@ -77,7 +77,7 @@ public:
 
 	string getName() const { return "AStar"; }
 
-	SpaceTimeAStar(const Instance& instance, int agent) :
+	SpaceTimeAStar(const ProblemInstance& instance, int agent) :
 			SingleAgentSolver(instance, agent) {}
 
 private:

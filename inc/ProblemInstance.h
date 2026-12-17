@@ -4,15 +4,15 @@
 
 
 // Currently only works for undirected unweighted 4-neighbor grids
-class Instance 
+class ProblemInstance
 {
 public:
 	int num_of_cols = 0;
 	int num_of_rows = 0;
 	int map_size = 0;
 
-	Instance() = default;
-	Instance(const string& map_fname, const string& agent_fname, 
+	ProblemInstance() = default;
+	ProblemInstance(const string& map_fname, const string& agent_fname,
 		int num_of_agents = 0, const string& agent_indices = "",
 		int num_of_rows = 0, int num_of_cols = 0, int num_of_obstacles = 0, int warehouse_width = 0);
 
@@ -127,5 +127,7 @@ private:
 
 	// Class  SingleAgentSolver can access private members of Node
 	friend class SingleAgentSolver;
+
+	friend class SIPPProblemWrapper;
 };
 

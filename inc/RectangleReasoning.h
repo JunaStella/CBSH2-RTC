@@ -11,7 +11,7 @@ public:
 	rectangle_strategy strategy = rectangle_strategy::NR;
 	double accumulated_runtime = 0;
 
-	explicit RectangleReasoning(const Instance& instance) : instance(instance) {}
+	explicit RectangleReasoning(const ProblemInstance& instance) : instance(instance) {}
 
 	shared_ptr<Conflict> run(const vector<Path*>& paths, int timestep,
 							 int a1, int a2, const MDD* mdd1, const MDD* mdd2);
@@ -39,7 +39,7 @@ public:
         return "";
     }
 private:
-	const Instance& instance;
+	const ProblemInstance& instance;
 
     shared_ptr<Conflict> findRectangleConflict(const vector<Path*>& paths, int timestep, int a1, int a2); // R: find rectangle only for entire paths
 	shared_ptr<Conflict> findRectangleConflict(const vector<Path*>& paths, int timestep,

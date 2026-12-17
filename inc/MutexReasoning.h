@@ -9,7 +9,7 @@ public:
 	double max_bc_runtime = 0;
 	double max_bc_flow_runtime = 0;
 	double accumulated_runtime = 0;
-	MutexReasoning(const Instance& instance, const vector<ConstraintTable>& initial_constraints):
+	MutexReasoning(const ProblemInstance& instance, const vector<ConstraintTable>& initial_constraints):
 		instance(instance), initial_constraints(initial_constraints) {}
 	shared_ptr<Conflict> run(const vector<Path*> & paths, int a1, int a2, CBSNode& node, MDD* mdd_1, MDD* mdd_2);
 
@@ -24,7 +24,7 @@ private:
 
   bool constraint_applicable(const vector<Path*> & paths, shared_ptr<Conflict> conflict);
   bool constraint_applicable(const vector<Path*> & paths, list<Constraint>& constraint);
-  const Instance& instance;
+  const ProblemInstance& instance;
   const vector<ConstraintTable>& initial_constraints;
   // TODO using MDDs from cache
   // A problem can be whether the modified MDD still being safe for other modules..

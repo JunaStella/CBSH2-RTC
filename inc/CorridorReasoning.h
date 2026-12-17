@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ReservationTable.h"
-#include "Instance.h"
+#include "ProblemInstance.h"
 #include "SingleAgentSolver.h"
 
 enum corridor_strategy { NC, C, PC, STC, GC, DC };

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Instance.h"
+#include "ProblemInstance.h"
 #include "ConstraintTable.h"
 
 class LLNode // low-level node
@@ -84,7 +84,7 @@ public:
 	{
 		return max(get_DH_heuristic(from, to), instance.getManhattanDistance(from, to));
 	}
-	const Instance& instance;
+	const ProblemInstance& instance;
 
 	virtual Path findPath(const CBSNode& node, const ConstraintTable& initial_constraints,
 		const vector<Path*>& paths, int agent, int lower_bound) = 0;
@@ -97,7 +97,7 @@ public:
 	// int getStartLocation() const {return instance.start_locations[agent]; }
 	// int getGoalLocation() const {return instance.goal_locations[agent]; }
 
-	SingleAgentSolver(const Instance& instance, int agent) :
+	SingleAgentSolver(const ProblemInstance& instance, int agent) :
 		instance(instance), //agent(agent), 
 		start_location(instance.start_locations[agent]),
 		goal_location(instance.goal_locations[agent])

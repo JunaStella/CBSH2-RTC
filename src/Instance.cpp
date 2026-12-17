@@ -2,11 +2,11 @@
 #include <algorithm>    // std::shuffle
 #include <random>      // std::default_random_engine
 #include <chrono>       // std::chrono::system_clock
-#include"Instance.h"
+#include "ProblemInstance.h"
 
 int RANDOM_WALK_STEPS = 100000;
 
-Instance::Instance(const string& map_fname, const string& agent_fname, 
+ProblemInstance::ProblemInstance(const string& map_fname, const string& agent_fname,
 	int num_of_agents, const string& agent_indices, 
 	int num_of_rows, int num_of_cols, int num_of_obstacles, int warehouse_width):
 	map_fname(map_fname), agent_fname(agent_fname), num_of_agents(num_of_agents),  agent_indices(agent_indices)
@@ -45,7 +45,7 @@ Instance::Instance(const string& map_fname, const string& agent_fname,
 }
 
 
-int Instance::randomWalk(int curr, int steps) const
+int ProblemInstance::randomWalk(int curr, int steps) const
 {
 	for (int walk = 0; walk < steps; walk++)
 	{
@@ -65,7 +65,7 @@ int Instance::randomWalk(int curr, int steps) const
 	return curr;
 }
 
-void Instance::generateRandomAgents(int warehouse_width)
+void ProblemInstance::generateRandomAgents(int warehouse_width)
 {
 	cout << "Generate " << num_of_agents << " random start and goal locations " << endl;
 	vector<bool> starts(map_size, false);
@@ -137,7 +137,7 @@ void Instance::generateRandomAgents(int warehouse_width)
 	}
 }
 
-bool Instance::addObstacle(int obstacle)
+bool ProblemInstance::addObstacle(int obstacle)
 {
 	if (my_map[obstacle])
 		return false;
@@ -173,7 +173,7 @@ bool Instance::addObstacle(int obstacle)
 	return true;
 }
 
-bool Instance::isConnected(int start, int goal) const
+bool ProblemInstance::isConnected(int start, int goal) const
 {
 	std::queue<int> open;
 	vector<bool> closed(map_size, false);
@@ -195,7 +195,7 @@ bool Instance::isConnected(int start, int goal) const
 	return false;
 }
 
-void Instance::generateConnectedRandomGrid(int rows, int cols, int obstacles)
+void ProblemInstance::generateConnectedRandomGrid(int rows, int cols, int obstacles)
 {
 	cout << "Generate a " << rows << " x " << cols << " grid with " << obstacles << " obstacles. " << endl;
 	int i, j;
@@ -204,11 +204,11 @@ void Instance::generateConnectedRandomGrid(int rows, int cols, int obstacles)
 	map_size = num_of_rows * num_of_cols;
 	my_map.resize(map_size, false);
 	// Possible moves [WAIT, NORTH, EAST, SOUTH, WEST]
-	/*moves_offset[Instance::valid_moves_t::WAIT_MOVE] = 0;
-	moves_offset[Instance::valid_moves_t::NORTH] = -num_of_cols;
-	moves_offset[Instance::valid_moves_t::EAST] = 1;
-	moves_offset[Instance::valid_moves_t::SOUTH] = num_of_cols;
-	moves_offset[Instance::valid_moves_t::WEST] = -1;*/
+	/*moves_offset[ProblemInstance::valid_moves_t::WAIT_MOVE] = 0;
+	moves_offset[ProblemInstance::valid_moves_t::NORTH] = -num_of_cols;
+	moves_offset[ProblemInstance::valid_moves_t::EAST] = 1;
+	moves_offset[ProblemInstance::valid_moves_t::SOUTH] = num_of_cols;
+	moves_offset[ProblemInstance::valid_moves_t::WEST] = -1;*/
 
 	// add padding
 	i = 0;
@@ -237,7 +237,7 @@ void Instance::generateConnectedRandomGrid(int rows, int cols, int obstacles)
 	}
 }
 
-bool Instance::loadMap()
+bool ProblemInstance::loadMap()
 {
 	using namespace boost;
 	using namespace std;
@@ -285,16 +285,16 @@ bool Instance::loadMap()
 	myfile.close();
 
 	// initialize moves_offset array
-	/*moves_offset[Instance::valid_moves_t::WAIT_MOVE] = 0;
-	moves_offset[Instance::valid_moves_t::NORTH] = -num_of_cols;
-	moves_offset[Instance::valid_moves_t::EAST] = 1;
-	moves_offset[Instance::valid_moves_t::SOUTH] = num_of_cols;
-	moves_offset[Instance::valid_moves_t::WEST] = -1;*/
+	/*moves_offset[ProblemInstance::valid_moves_t::WAIT_MOVE] = 0;
+	moves_offset[ProblemInstance::valid_moves_t::NORTH] = -num_of_cols;
+	moves_offset[ProblemInstance::valid_moves_t::EAST] = 1;
+	moves_offset[ProblemInstance::valid_moves_t::SOUTH] = num_of_cols;
+	moves_offset[ProblemInstance::valid_moves_t::WEST] = -1;*/
 	return true;
 }
 
 
-void Instance::printMap() const
+void ProblemInstance::printMap() const
 {
 	for (int i = 0; i < num_of_rows; i++)
 	{
@@ -310,7 +310,7 @@ void Instance::printMap() const
 }
 
 
-void Instance::saveMap() const
+void ProblemInstance::saveMap() const
 {
 	ofstream myfile;
 	myfile.open(map_fname);
@@ -335,7 +335,7 @@ void Instance::saveMap() const
 }
 
 
-bool Instance::loadAgents()
+bool ProblemInstance::loadAgents()
 {
 	using namespace std;
 	using namespace boost;
@@ -438,7 +438,7 @@ bool Instance::loadAgents()
 }
 
 
-void Instance::printAgents() const
+void ProblemInstance::printAgents() const
 {
 	for (int i = 0; i < num_of_agents; i++)
 	{
@@ -448,7 +448,7 @@ void Instance::printAgents() const
 }
 
 
-void Instance::saveAgents() const
+void ProblemInstance::saveAgents() const
 {
 	ofstream myfile;
 	myfile.open(agent_fname);
@@ -465,7 +465,7 @@ void Instance::saveAgents() const
 }
 
 
-list<int> Instance::getNeighbors(int curr) const
+list<int> ProblemInstance::getNeighbors(int curr) const
 {
 	list<int> neighbors;
 	int candidates[4] = { curr + 1, curr - 1, curr + num_of_cols, curr - num_of_cols };

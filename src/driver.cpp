@@ -50,7 +50,7 @@ int main(int argc, char** argv)
 		("mutexReasoning", po::value<bool>()->default_value(false), "Using mutex reasoning")
 		("targetReasoning", po::value<bool>()->default_value(true), "Using target reasoning")
 		("restart", po::value<int>()->default_value(1), "number of restart times (at least 1)")
-		("sipp", po::value<bool>()->default_value(false), "using sipp as the single agent solver")
+		("lowLevelSearch", po::value<string>()->default_value("A*"), "low-level search (A*, SIPP, iSIPP)")
 		;
 
 	po::variables_map vm;
@@ -121,7 +121,7 @@ int main(int argc, char** argv)
 	///////////////////////////////////////////////////////////////////////////
 	/// load the instance
     //////////////////////////////////////////////////////////////////////
-	Instance instance(vm["map"].as<string>(), vm["agents"].as<string>(),
+	ProblemInstance instance(vm["map"].as<string>(), vm["agents"].as<string>(),
 		vm["agentNum"].as<int>(), vm["agentIdx"].as<string>(),
 		vm["rows"].as<int>(), vm["cols"].as<int>(), vm["obs"].as<int>(), vm["warehouseWidth"].as<int>());
 
@@ -133,7 +133,7 @@ int main(int argc, char** argv)
 	//////////////////////////////////////////////////////////////////////
 	/// initialize the solver
     //////////////////////////////////////////////////////////////////////
-	CBS cbs(instance, vm["sipp"].as<bool>(), vm["screen"].as<int>());
+	CBS cbs(instance, vm["lowLevelSearch"].as<string>(), vm["screen"].as<int>());
 	cbs.setPrioritizeConflicts(vm["prioritizingConflicts"].as<bool>());
 	cbs.setDisjointSplitting(vm["disjointSplitting"].as<bool>());
 	cbs.setBypass(vm["bypass"].as<bool>());

@@ -2,6 +2,8 @@
 #include <random>      // std::default_random_engine
 #include <chrono>       // std::chrono::system_clock
 #include "CBS.h"
+
+#include "ISIPP_Wrappers.hpp"
 #include "SIPP.h"
 #include "SpaceTimeAStar.h"
 
@@ -1080,7 +1082,7 @@ CBS::CBS(vector<SingleAgentSolver*>& search_engines,
 	mutex_helper.search_engines = search_engines;
 }
 
-CBS::CBS(const Instance& instance, bool sipp, int screen) :
+CBS::CBS(const ProblemInstance& instance, string low_level_search, int screen) :
 		screen(screen), focal_w(1),
 		num_of_agents(instance.getDefaultNumberOfAgents()),
 		mdd_helper(initial_constraints, search_engines),
@@ -1096,10 +1098,14 @@ CBS::CBS(const Instance& instance, bool sipp, int screen) :
 	search_engines.resize(num_of_agents);
 	for (int i = 0; i < num_of_agents; i++)
 	{
-		if (sipp)
+		if (low_level_search == "SIPP")
 			search_engines[i] = new SIPP(instance, i);
-		else
+		else if (low_level_search == "A*")
 			search_engines[i] = new SpaceTimeAStar(instance, i);
+		else if (low_level_search == "iSIPP")
+			search_engines[i] = new SIPPWrapper(instance, i);
+		else
+			throw std::runtime_error("Unknown low-level search: " + low_level_search);
 
 		initial_constraints[i].goal_location = search_engines[i]->goal_location;
 	}
